@@ -1,0 +1,12 @@
+1. Define our analytical objectives
+ID	Business question	Analytical technique
+BQ01	How strongly does starting position influence race outcomes?	Correlation
+BQ02	Which drivers consistently gain positions?	Aggregation, ranking
+BQ03	How often does starting from P1 result in a victory?	Conditional aggregation
+BQ04	How has constructor dominance changed over time?	CTEs, window functions
+BQ05	Which drivers outperform their teammates?	Self joins
+BQ06	Which circuits offer the greatest positional gain opportunities?	Statistical aggregation
+BQ07	Which constructors demonstrate the best reliability?	Classification
+BQ08	Which constructors have the best pit-stop performance?	Percentiles, median
+BQ09	Is faster pit-stop performance associated with better race outcomes?	Correlation
+BQ10	How competitive is each championship season?	Distribution analysis

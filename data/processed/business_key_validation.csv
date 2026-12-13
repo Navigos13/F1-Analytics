@@ -1,0 +1,8 @@
+table_name,business_key,total_rows,null_keys,duplicate_keys
+race_results,"raceId, driverId",6916,0,0
+qualifying_results,"raceId, driverId",6900,0,0
+starting_grid,"raceId, driverId",6906,0,0
+fastest_laps,"raceId, driverId",6630,0,0
+pit_stops,"raceId, driverId, stop",12739,0,0
+driver_standings,"raceId, driverId",7077,0,0
+constructor_standings,"raceId, constructorId",3445,0,0

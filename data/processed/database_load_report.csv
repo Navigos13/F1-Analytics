@@ -1,0 +1,13 @@
+table_name,expected_rows,database_rows,difference
+seasons,77,77,0
+drivers,921,921,0
+constructors,187,187,0
+circuits,78,78,0
+races,1172,1172,0
+race_results,27797,27797,0
+qualifying_results,27214,27214,0
+starting_grid,26034,26034,0
+pit_stops,22867,22867,0
+fastest_laps,17343,17343,0
+driver_standings,21735,21735,0
+constructor_standings,10742,10742,0

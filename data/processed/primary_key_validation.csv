@@ -1,0 +1,13 @@
+table_name,candidate_key,total_rows,null_keys,duplicate_keys,is_valid
+drivers,id,921,0,0,True
+constructors,id,187,0,0,True
+circuits,id,78,0,0,True
+seasons,year,77,0,0,True
+races,id,1172,0,0,True
+race_results,"raceId, positionDisplayOrder",27797,0,0,True
+qualifying_results,"raceId, positionDisplayOrder",27214,0,0,True
+starting_grid,"raceId, positionDisplayOrder",26034,0,0,True
+pit_stops,"raceId, positionDisplayOrder",22867,0,0,True
+fastest_laps,"raceId, positionDisplayOrder",17343,0,0,True
+driver_standings,"raceId, positionDisplayOrder",21735,0,0,True
+constructor_standings,"raceId, positionDisplayOrder",10742,0,0,True

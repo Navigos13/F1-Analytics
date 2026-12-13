@@ -1,0 +1,13 @@
+table_name,source_rows,target_rows,row_difference,source_nulls,target_nulls,null_difference,duplicate_rows
+seasons,77,77,0,0,0,0,0
+drivers,921,921,0,0,0,0,0
+constructors,187,187,0,0,0,0,0
+circuits,78,78,0,0,0,0,0
+races,1172,1172,0,0,0,0,0
+race_results,27797,27797,0,142997,142997,0,0
+qualifying_results,27214,27214,0,85395,85395,0,0
+starting_grid,26034,26034,0,51230,51230,0,0
+pit_stops,22867,22867,0,1,1,0,0
+fastest_laps,17343,17343,0,1202,1202,0,0
+driver_standings,21735,21735,0,701,701,0,0
+constructor_standings,10742,10742,0,472,472,0,0

@@ -1,0 +1,16 @@
+table_name,column_name,historical_coverage,modern_coverage,modern_records
+race_results,positionNumber,60.62,84.28,6916
+race_results,gridPositionNumber,92.7,97.61,6916
+race_results,positionsGained,60.25,84.28,6916
+race_results,points,31.09,47.57,6916
+race_results,reasonRetired,36.5,17.71,6916
+race_results,pitStops,47.85,99.71,6916
+race_results,fastestLap,99.93,99.71,6916
+qualifying_results,q1Millis,32.29,98.94,6900
+qualifying_results,q2Millis,23.73,72.84,6900
+qualifying_results,q3Millis,15.04,46.09,6900
+pit_stops,stop,100.0,100.0,12739
+pit_stops,lap,100.0,100.0,12739
+pit_stops,timeMillis,100.0,100.0,12739
+fastest_laps,lap,99.83,100.0,6630
+fastest_laps,timeMillis,100.0,100.0,6630

@@ -1,0 +1,31 @@
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+
+# Credentials
+.env
+.env.*
+!.env.example
+.pgpass
+
+# Raw and generated datasets
+data/raw/
+data/processed/tables/
+*.zip
+
+# Database backups
+*.dump
+*.backup
+
+# IDE and operating system files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Power BI temporary files
+*.pbit.tmp
