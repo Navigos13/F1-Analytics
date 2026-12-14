@@ -1,5 +1,5 @@
-1. Define our analytical objectives
-ID	Business question	Analytical technique
+Business Questions to be answered
+
 BQ01	How strongly does starting position influence race outcomes?	Correlation
 BQ02	Which drivers consistently gain positions?	Aggregation, ranking
 BQ03	How often does starting from P1 result in a victory?	Conditional aggregation

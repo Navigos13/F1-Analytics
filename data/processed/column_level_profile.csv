@@ -144,8 +144,8 @@ race_results,gridPositionNumber,float64,27797,25767,2030,7.3,34
 race_results,gridPositionText,str,27797,26024,1773,6.38,35
 race_results,positionsGained,float64,27797,16749,11048,39.75,60
 race_results,pitStops,float64,27797,13302,14495,52.15,8
-race_results,fastestLap,object,27797,27777,20,0.07,2
-race_results,driverOfTheDay,object,27797,4807,22990,82.71,2
+race_results,fastestLap,string,27797,27777,20,0.07,2
+race_results,driverOfTheDay,string,27797,4807,22990,82.71,2
 race_results,grandSlam,bool,27797,27797,0,0.0,2
 qualifying_results,raceId,int64,27214,27214,0,0.0,1172
 qualifying_results,year,int64,27214,27214,0,0.0,77

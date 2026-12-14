@@ -168,3 +168,102 @@ SELECT
 
 FROM seasonal_conversion
 ORDER BY season;
+
+
+
+--BQ5, Driver H2H comparisons
+WITH teammate_performance AS (
+
+    SELECT
+        driver_id,
+        driver_name,
+
+        COUNT(*) AS comparisons,
+
+        SUM(beat_teammate) AS head_to_head_wins,
+
+        COUNT(*) 
+            - SUM(beat_teammate)
+            - SUM(tied_teammate)
+            AS head_to_head_losses,
+
+        SUM(tied_teammate) AS head_to_head_ties,
+
+        AVG(finishing_position_advantage)
+            AS avg_finishing_advantage
+
+    FROM f1.v_teammate_comparison
+
+    GROUP BY driver_id, driver_name
+
+    HAVING COUNT(*) >= 50
+
+)
+
+SELECT
+    DENSE_RANK() OVER (
+        ORDER BY
+            100.0 * head_to_head_wins / comparisons DESC
+    ) AS driver_rank,
+
+    driver_name,
+    comparisons,
+    head_to_head_wins,
+    head_to_head_losses,
+    head_to_head_ties,
+
+    ROUND(
+        100.0 * head_to_head_wins / comparisons,
+        2
+    ) AS teammate_win_rate_pct,
+
+    ROUND(avg_finishing_advantage, 2)
+        AS avg_finishing_advantage
+
+FROM teammate_performance
+
+ORDER BY driver_rank, driver_name;
+
+
+
+--BQ5, specific Teammate Comparison/Rivalries
+SELECT
+    driver_name,
+    teammate_name,
+    constructor_name,
+
+    MIN(season) AS first_compared_season,
+    MAX(season) AS last_compared_season,
+
+    COUNT(*) AS comparisons,
+
+    SUM(beat_teammate) AS wins,
+
+    COUNT(*) - SUM(beat_teammate)
+        - SUM(tied_teammate) AS losses,
+
+    SUM(tied_teammate) AS ties,
+
+    ROUND(
+        100.0 * SUM(beat_teammate) / COUNT(*),
+        2
+    ) AS win_rate_pct,
+
+    ROUND(
+        AVG(finishing_position_advantage),
+        2
+    ) AS avg_finishing_advantage
+
+FROM f1.v_teammate_comparison
+
+GROUP BY
+    driver_id,
+    driver_name,
+    teammate_id,
+    teammate_name,
+    constructor_id,
+    constructor_name
+
+HAVING COUNT(*) >= 15
+
+ORDER BY win_rate_pct DESC, comparisons DESC;

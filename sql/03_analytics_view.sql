@@ -108,3 +108,57 @@ FROM f1.v_race_performance
 
 WHERE positions_gained IS NOT NULL
   AND source_positions_gained IS NOT NULL;
+
+
+--BQ05, view
+
+CREATE OR REPLACE VIEW f1.v_teammate_comparison AS
+
+SELECT
+    a.race_id,
+    a.season,
+    a.constructor_id,
+    a.constructor_name,
+
+    a.driver_id,
+    a.driver_name,
+
+    b.driver_id AS teammate_id,
+    b.driver_name AS teammate_name,
+
+    a.grid_position,
+    b.grid_position AS teammate_grid_position,
+
+    a.finishing_position,
+    b.finishing_position AS teammate_finishing_position,
+
+    b.finishing_position - a.finishing_position
+        AS finishing_position_advantage,
+
+    CASE
+        WHEN a.finishing_position < b.finishing_position
+        THEN 1
+        ELSE 0
+    END AS beat_teammate,
+
+    CASE
+        WHEN a.finishing_position = b.finishing_position
+        THEN 1
+        ELSE 0
+    END AS tied_teammate,
+
+    CASE
+        WHEN a.grid_position > 0
+         AND b.grid_position > 0
+        THEN b.grid_position - a.grid_position
+    END AS grid_position_advantage
+
+FROM f1.v_race_performance a
+
+JOIN f1.v_race_performance b
+    ON a.race_id = b.race_id
+    AND a.constructor_id = b.constructor_id
+    AND a.driver_id <> b.driver_id
+
+WHERE a.finishing_position > 0
+  AND b.finishing_position > 0;
