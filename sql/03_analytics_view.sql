@@ -162,3 +162,124 @@ JOIN f1.v_race_performance b
 
 WHERE a.finishing_position > 0
   AND b.finishing_position > 0;
+
+
+
+
+--Pit Stop View
+
+CREATE OR REPLACE VIEW f1.v_pit_stop_performance AS
+
+SELECT
+    ps.race_id,
+    r.year AS season,
+    r.round AS race_round,
+    r.circuit_id,
+
+    ps.driver_id,
+    d.name AS driver_name,
+
+    ps.constructor_id,
+    c.name AS constructor_name,
+
+    ps.stop AS stop_number,
+    ps.lap AS stop_lap,
+    ps.time_millis,
+
+    ps.time_millis / 1000.0 AS pit_stop_seconds
+
+FROM f1.pit_stops ps
+
+JOIN f1.races r
+    ON ps.race_id = r.id
+
+JOIN f1.constructors c
+    ON ps.constructor_id = c.id
+
+JOIN f1.drivers d
+    ON ps.driver_id = d.id
+
+WHERE r.year BETWEEN 2010 AND 2025;
+
+
+
+--Pit Stop and Race performance combined view
+
+CREATE OR REPLACE VIEW f1.v_driver_race_strategy AS
+
+WITH race_benchmark AS (
+
+    SELECT
+        race_id,
+
+        PERCENTILE_CONT(0.5) WITHIN GROUP (
+            ORDER BY pit_stop_seconds
+        ) AS race_median_seconds
+
+    FROM f1.v_pit_stop_performance
+
+    WHERE pit_stop_seconds > 0
+
+    GROUP BY race_id
+
+),
+
+driver_race_pits AS (
+
+    SELECT
+        race_id,
+        driver_id,
+        constructor_id,
+
+        COUNT(*) AS timed_stop_count,
+
+        SUM(pit_stop_seconds)
+            AS total_pit_stop_seconds,
+
+        AVG(pit_stop_seconds)
+            AS avg_pit_stop_seconds,
+
+        PERCENTILE_CONT(0.5) WITHIN GROUP (
+            ORDER BY pit_stop_seconds
+        ) AS median_pit_stop_seconds,
+
+        MAX(pit_stop_seconds)
+            AS longest_pit_stop_seconds
+
+    FROM f1.v_pit_stop_performance
+
+    WHERE pit_stop_seconds > 0
+
+    GROUP BY
+        race_id,
+        driver_id,
+        constructor_id
+
+)
+
+SELECT
+    rp.*,
+
+    COALESCE(ps.timed_stop_count, 0)
+        AS timed_stop_count,
+
+    ps.total_pit_stop_seconds,
+    ps.avg_pit_stop_seconds,
+    ps.median_pit_stop_seconds,
+    ps.longest_pit_stop_seconds,
+
+    rb.race_median_seconds,
+
+    ps.median_pit_stop_seconds
+        - rb.race_median_seconds
+        AS median_pit_delta_seconds
+
+FROM f1.v_race_performance rp
+
+LEFT JOIN driver_race_pits ps
+    ON rp.race_id = ps.race_id
+    AND rp.driver_id = ps.driver_id
+    AND rp.constructor_id = ps.constructor_id
+
+LEFT JOIN race_benchmark rb
+    ON rp.race_id = rb.race_id;

@@ -51,9 +51,9 @@ The historical database is retained to support future analytical expansion.
 - [x] Python ETL pipeline
 - [x] PostgreSQL ingestion
 - [x] Initial driver and grid-position analysis
-- [ ] Constructor performance analysis
-- [ ] Teammate comparisons
-- [ ] Circuit analysis
+- [x] Constructor performance analysis
+- [x] Teammate comparisons
+- [x] Circuit analysis
 - [ ] Reliability and pit-stop analysis
 - [ ] Python statistical analysis
 - [ ] Interactive Power BI dashboard
