@@ -112,3 +112,74 @@ ORDER BY relative_margin_pct;
 
 --Constructor championship competition analysis
 
+WITH final_races AS (
+
+    SELECT
+        id AS race_id,
+        year AS season,
+
+        ROW_NUMBER() OVER (
+            PARTITION BY year
+            ORDER BY round DESC
+        ) AS race_rank
+
+    FROM f1.races
+
+    WHERE year BETWEEN 2010 AND 2025
+
+),
+
+championship_results AS (
+
+    SELECT
+        fr.season,
+
+        MAX(c.name) FILTER (
+            WHERE cs.position_number = 1
+        ) AS champion,
+
+        MAX(cs.points) FILTER (
+            WHERE cs.position_number = 1
+        ) AS champion_points,
+
+        MAX(c.name) FILTER (
+            WHERE cs.position_number = 2
+        ) AS runner_up,
+
+        MAX(cs.points) FILTER (
+            WHERE cs.position_number = 2
+        ) AS runner_up_points
+
+    FROM final_races fr
+
+    JOIN f1.constructor_standings cs
+        ON fr.race_id = cs.race_id
+
+    JOIN f1.constructors c
+        ON cs.constructor_id = c.id
+
+    WHERE fr.race_rank = 1
+      AND cs.position_number IN (1, 2)
+
+    GROUP BY fr.season
+
+    HAVING COUNT(*) = 2
+       AND COUNT(DISTINCT cs.position_number) = 2
+       AND COUNT(cs.points) = 2
+
+)
+
+SELECT
+    *,
+    champion_points - runner_up_points
+        AS championship_margin,
+
+    ROUND(
+        100.0 * (champion_points - runner_up_points)
+        / NULLIF(champion_points, 0),
+        2
+    ) AS relative_margin_pct
+
+FROM championship_results
+
+ORDER BY relative_margin_pct;
