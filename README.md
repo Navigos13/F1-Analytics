@@ -12,16 +12,15 @@ An end-to-end analytics project examining Formula 1 driver performance, construc
 - Validated **12 primary keys**, **21 foreign-key relationships** and **seven analytical business keys**.
 - Transformed and loaded **156,167 records** into **12 PostgreSQL tables** through a transactional Python pipeline.
 - Built SQL analyses and reusable views, and completed statistical analysis in Python.
-- Added **10 BigQuery query executions** to the project repository.
+- Answered **10 business questions (BQ01–BQ10)** in PostgreSQL, with query executions saved in the repository.
 
 ## Repository guide
 
 | Area | Contents |
 | --- | --- |
 | Data preparation | Source profiling, validation and Python ETL |
-| SQL analysis | PostgreSQL business questions, queries and reusable views |
+| SQL analysis | 10 PostgreSQL business questions, query executions and reusable views |
 | Python analysis | Statistical analysis and supporting notebooks |
-| BigQuery | Executed analytical queries |
 | Power BI | Dashboard work |
 
 Use the repository folders and filenames to locate each deliverable. Large source datasets are not required to understand the project; the source can be obtained from the F1DB releases linked below.
@@ -30,7 +29,6 @@ Use the repository folders and filenames to locate each deliverable. Large sourc
 
 - Python, Pandas, NumPy
 - PostgreSQL, psycopg2
-- BigQuery
 - Jupyter Notebook
 - Matplotlib, Seaborn
 - Power BI
@@ -58,7 +56,7 @@ The analysis focuses on seasons **2010–2025**, while retaining historical reco
 - [x] Teammate and circuit comparisons
 - [x] Reliability and pit-stop analysis
 - [x] Python statistical analysis
-- [x] BigQuery query executions
+- [x] SQL business questions (BQ01–BQ10) and query executions
 - [ ] Interactive Power BI dashboard
 - [ ] Final analytical report and reproduction guide
 
