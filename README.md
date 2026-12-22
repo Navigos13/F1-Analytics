@@ -54,8 +54,8 @@ The historical database is retained to support future analytical expansion.
 - [x] Constructor performance analysis
 - [x] Teammate comparisons
 - [x] Circuit analysis
-- [ ] Reliability and pit-stop analysis
-- [ ] Python statistical analysis
+- [x] Reliability and pit-stop analysis
+- [x] Python statistical analysis
 - [ ] Interactive Power BI dashboard
 - [ ] Final analytical report and reproduction guide
 
